@@ -1,5 +1,6 @@
-{
-  "name": "tubegenius-ai",
-  "version": "1.0.0",
-  "type": "module"
+  } catch (err) {
+    return res.status(500).json({
+      error: err.message
+    });
+  }
 }
