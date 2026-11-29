@@ -726,3 +726,14 @@ transform:translateY(0);
     .studio-left, .studio-right{ padding:20px; }
     .founder-card{ flex-direction:column; }
 }
+
+/* Pricing cards */
+.plan{ position:relative; display:flex; flex-direction:column; }
+.plan ul{ flex:1; margin-bottom:22px; }
+.plan .price small{ font-size:14px; font-weight:400; color:#94A3B8; }
+.plan.featured{ border:2px solid #7c3aed; box-shadow:0 15px 40px rgba(124,58,237,.3); }
+.ribbon{
+    position:absolute; top:-13px; right:20px; padding:4px 14px; border-radius:20px;
+    background:linear-gradient(135deg,#6366F1,#7C3AED); font-size:12px; font-weight:600;
+}
+.plan .primary:disabled{ opacity:.6; cursor:not-allowed; }
