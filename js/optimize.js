@@ -40,7 +40,7 @@ if (error) {
     return;
 }
 
-if (profile.plan === "free" && profile.videos_used >= 3) {
+if (profile.plan?.toLowerCase() === "free" && profile.videos_used >= 3) {
     alert("🚫 You've reached your free limit of 3 optimizations. Upgrade to Pro for unlimited access.");
     return;
 }
