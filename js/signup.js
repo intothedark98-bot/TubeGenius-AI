@@ -7,6 +7,8 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
+    const button = form.querySelector('button[type="submit"]');
+
     form.addEventListener("submit", async (e) => {
         e.preventDefault();
 
@@ -20,46 +22,39 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        button.disabled = true;
+
         try {
 
             const { data, error } = await window.supabaseClient.auth.signUp({
-    email,
-    password
-});
-        
+                email,
+                password,
+                options: {
+                    // Saved with the account; the database trigger creates the profile.
+                    data: { full_name: fullName },
+                    // Where the link in the verification email brings the user.
+                    emailRedirectTo: new URL("login.html", window.location.href).href
+                }
+            });
 
             if (error) {
                 alert(error.message);
                 return;
             }
 
-            const user = data.user;
-
-            if (!user) {
-                alert("Please verify your email before logging in.");
-                return;
+            if (data.session) {
+                alert("🎉 Account created successfully!");
+            } else {
+                alert("📧 Check your email and click the verification link, then log in.");
             }
-
-            const { error: profileError } = await window.supabaseClient.from("profiles")
-                .insert({
-                    id: user.id,
-                    full_name: fullName,
-                    plan: "Free",
-                    videos_used: 0
-                });
-
-            if (profileError) {
-                alert(profileError.message);
-                return;
-            }
-
-            alert("🎉 Account created successfully!");
 
             window.location.href = "login.html";
 
         } catch (err) {
             console.error(err);
             alert("Unexpected Error: " + err.message);
+        } finally {
+            button.disabled = false;
         }
 
     });
