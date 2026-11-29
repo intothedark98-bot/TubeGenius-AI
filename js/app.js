@@ -78,3 +78,30 @@ window.TG = (() => {
 
     return { client, ready, getProfile, getHistory, isFree, el, copy, HISTORY_ERROR };
 })();
+
+// Hamburger menu (phones)
+document.addEventListener("DOMContentLoaded", () => {
+    const sidebar = document.querySelector(".sidebar");
+    if (!sidebar) return;
+
+    const button = TG.el("button", "menu-btn", "☰");
+    button.type = "button";
+    button.setAttribute("aria-label", "Open menu");
+    button.setAttribute("aria-expanded", "false");
+    const overlay = TG.el("div", "menu-overlay");
+    document.body.append(button, overlay);
+
+    function setMenu(open) {
+        sidebar.classList.toggle("open", open);
+        overlay.classList.toggle("open", open);
+        button.textContent = open ? "✕" : "☰";
+        button.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        button.setAttribute("aria-expanded", String(open));
+    }
+
+    button.addEventListener("click", () => setMenu(!sidebar.classList.contains("open")));
+    overlay.addEventListener("click", () => setMenu(false));
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setMenu(false);
+    });
+});
