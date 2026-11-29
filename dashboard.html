@@ -2,125 +2,63 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>TubeGenius AI Dashboard</title>
-
     <link rel="stylesheet" href="css/dashboard.css">
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
 </head>
 
-<body>
+<body data-auth="required">
 
 <div class="dashboard">
 
-    <!-- Sidebar -->
-
     <aside class="sidebar">
-
-        <div class="logo">
-            🚀 TubeGenius AI
-        </div>
-
+        <div class="logo">🚀 TubeGenius AI</div>
         <nav>
-
             <a href="dashboard.html" class="active"><i class="fa-solid fa-house"></i> Dashboard</a>
-<a href="optimize.html"><i class="fa-solid fa-wand-magic-sparkles"></i> Optimize</a>
-<a href="#"><i class="fa-solid fa-chart-line"></i> Analytics</a>
-<a href="#"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
-<a href="#"><i class="fa-solid fa-crown"></i> Pricing</a>
-            <a href="about.html">
-    <i class="fa-solid fa-circle-info"></i> About
-            </a>
-<a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
-<a href="#"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
-
+            <a href="optimize.html"><i class="fa-solid fa-wand-magic-sparkles"></i> Optimize</a>
+            <a href="analytics.html"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+            <a href="history.html"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
+            <a href="pricing.html"><i class="fa-solid fa-crown"></i> Pricing</a>
+            <a href="about.html"><i class="fa-solid fa-circle-info"></i> About</a>
+            <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+            <a href="#" id="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
         </nav>
-
     </aside>
-
-    <!-- Main Content -->
 
     <main class="main-content">
 
-        <!-- Top Navbar -->
-
         <header class="topbar">
-
-            <h2>
-                Dashboard
-            </h2>
-
-
+            <h2>Dashboard</h2>
             <div class="profile">
-
-<span id="profile-name">
-Loading...
-</span>
-
+                <span id="profile-name">Loading...</span>
             </div>
-
         </header>
 
-        <!-- Hero Card -->
-
         <section class="hero-card">
-
-            <h1 id="welcome-name">
-    Welcome Back 👋
-</h1>
-
-<p id="welcome-text">
-    Your AI Creator Studio is ready.
-</p>
+            <h1 id="welcome-name">Welcome Back 👋</h1>
+            <p id="welcome-text">Your AI Creator Studio is ready.</p>
 
             <div class="plan-box">
-
                 <div>
-
                     <h3>Current Plan</h3>
-
-                    <p id="plan">
-Loading...
-                    </p>
-
+                    <p id="plan">Loading...</p>
                 </div>
-
                 <div>
-
                     <h3>Usage</h3>
-
-                    <p id="usage">
-Loading...
-                    </p>
-
+                    <p id="usage">Loading...</p>
                 </div>
-
             </div>
 
             <button onclick="window.location.href='optimize.html'">
-    🚀 Optimize My Video
+                🚀 Optimize My Video
             </button>
-
         </section>
 
-        <!-- Recent Activity -->
-
         <section class="recent">
-
-            <h2>
-                Recent Activity
-            </h2>
-
-            <p>
-                No optimizations yet.
-            </p>
-
+            <h2>Recent Activity</h2>
+            <div id="recent-list"><p>Loading...</p></div>
         </section>
 
     </main>
@@ -128,11 +66,9 @@ Loading...
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script src="js/config.js"></script>
-
+<script src="js/app.js"></script>
 <script src="js/dashboard.js"></script>
 
 </body>
-
 </html>
