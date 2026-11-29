@@ -1,1 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - TubeGenius AI</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="logo">🚀 TubeGenius AI</div>
+        <nav>
+            <a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="optimize.html"><i class="fa-solid fa-wand-magic-sparkles"></i> Optimize</a>
+            <a href="analytics.html"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+            <a href="history.html"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
+            <a href="pricing.html" class="active"><i class="fa-solid fa-crown"></i> Pricing</a>
+            <a href="about.html"><i class="fa-solid fa-circle-info"></i> About</a>
+            <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+            <a href="#" id="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h2>👑 Pricing</h2>
+        </header>
+
+        <p class="muted">Choose the plan that fits your channel.</p>
+        <div class="pricing-grid">
+
+            <section class="panel plan">
+                <h3>Free</h3>
+                <p class="price">₹0</p>
+                <ul>
+                    <li>3 optimizations in total</li>
+                    <li>AI titles, descriptions and hashtags</li>
+                    <li>History and analytics</li>
+                </ul>
+                <p class="badge" id="free-badge"></p>
+            </section>
+
+            <section class="panel plan featured">
+                <span class="ribbon">Recommended</span>
+                <h3>Pro</h3>
+                <p class="price">₹99 <small>/ month</small></p>
+                <ul>
+                    <li>50 optimizations per month</li>
+                    <li>AI titles, descriptions and hashtags</li>
+                    <li>History and analytics</li>
+                    <li>Video chapters (planned)</li>
+                    <li>Pinned comment ideas (planned)</li>
+                </ul>
+                <button type="button" class="primary" disabled>Coming Soon</button>
+                <p class="badge" id="pro-badge"></p>
+            </section>
+
+            <section class="panel plan">
+                <h3>Ultra</h3>
+                <p class="price">₹299 <small>/ month</small></p>
+                <ul>
+                    <li>Unlimited optimizations</li>
+                    <li>Everything in Pro</li>
+                    <li>AI thumbnails (planned)</li>
+                    <li>Subtitle file upload (planned)</li>
+                    <li>Priority support (planned)</li>
+                </ul>
+                <button type="button" class="primary" disabled>Coming Soon</button>
+                <p class="badge" id="ultra-badge"></p>
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pricing.js"></script>
+
+</body>
+</html>
