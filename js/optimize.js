@@ -131,3 +131,39 @@ form.addEventListener("submit", async (e) => {
         submitButton.disabled = false;
     }
 });
+
+// Upgrade popup shown when the free limit is reached
+function showUpgradePopup() {
+    const dialog = TG.el("dialog", "upgrade-dialog");
+    const plans = TG.el("div", "upgrade-plans");
+
+    [
+        ["Pro", "₹99 / month", "50 optimizations per month"],
+        ["Ultra", "₹299 / month", "Unlimited optimizations"]
+    ].forEach(([name, price, benefit]) => {
+        const card = TG.el("div", "upgrade-plan");
+        const link = TG.el("a", "upgrade-button", `Continue with ${name}`);
+        link.href = "pricing.html";
+        card.append(
+            TG.el("h3", "", name),
+            TG.el("p", "upgrade-price", price),
+            TG.el("p", "", benefit),
+            link
+        );
+        plans.append(card);
+    });
+
+    const close = TG.el("button", "upgrade-close", "Maybe later");
+    close.type = "button";
+    close.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => dialog.remove());
+
+    dialog.append(
+        TG.el("h2", "", "🚀 You've used all 3 free optimizations"),
+        TG.el("p", "", "Upgrade to continue. Payments are coming soon."),
+        plans,
+        close
+    );
+    document.body.append(dialog);
+    dialog.showModal();
+}
