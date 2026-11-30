@@ -9,3 +9,23 @@ const supabaseClient = createClient(
 );
 
 window.supabaseClient = supabaseClient;
+
+
+// Google sign-in (login and signup pages)
+document.querySelectorAll(".google-btn").forEach((button) => {
+    button.addEventListener("click", async () => {
+        button.disabled = true;
+
+        const { error } = await supabaseClient.auth.signInWithOAuth({
+            provider: "google",
+            options: {
+                redirectTo: new URL("dashboard.html", window.location.href).href
+            }
+        });
+
+        if (error) {
+            alert(error.message);
+            button.disabled = false;
+        }
+    });
+});
