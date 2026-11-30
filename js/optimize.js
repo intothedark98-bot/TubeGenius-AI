@@ -61,7 +61,7 @@ form.addEventListener("submit", async (e) => {
     }
 
     if (TG.isFree(profile) && profile.videos_used >= 3) {
-        alert(" showUpgradePopup();");
+         showUpgradePopup();
         return;
     }
 
