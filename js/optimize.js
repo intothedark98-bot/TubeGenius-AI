@@ -61,7 +61,7 @@ form.addEventListener("submit", async (e) => {
     }
 
     if (TG.isFree(profile) && profile.videos_used >= 3) {
-        alert("🚫 You've reached your free limit of 3 optimizations. showUpgradePopup();");
+        alert(" showUpgradePopup();");
         return;
     }
 
