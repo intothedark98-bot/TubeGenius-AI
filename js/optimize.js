@@ -104,11 +104,6 @@ form.addEventListener("submit", async (e) => {
         thumbnailStatus.textContent = "Loading thumbnail...";
         thumbnailImage.src = data.thumbnail;
 
-        const { error: usageError } = await supabaseClient
-            .from("profiles")
-            .update({ videos_used: profile.videos_used + 1 })
-            .eq("id", user.id);
-        if (usageError) console.error(usageError);
 
         const { error: historyError } = await supabaseClient
             .from("optimizations")
