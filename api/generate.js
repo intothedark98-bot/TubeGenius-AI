@@ -34,67 +34,48 @@ async function callDatabase(name, userId) {
 }
 
 async function generate({ topic, category, audience, language }) {
-  const prompt = `
-You are TubeGenius AI, a world-class YouTube SEO expert.
+    const prompt = `
+You write titles and descriptions for successful YouTube creators.
+Your writing sounds like a real creator, never like an advert or an AI.
 
-IMPORTANT:
-Return ONLY valid JSON.
-Do NOT include markdown.
-Do NOT include explanation.
-Do NOT wrap the JSON inside \`\`\`.
-
-Return exactly this format:
-
-{
-  "title": "",
-  "description": "",
-  "tags": "",
-  "thumbnail_prompt": ""
-}
-
-Video Topic: ${topic}
+Video topic: ${topic}
 Category: ${category}
-Target Audience: ${audience}
+Target audience: ${audience}
 Language: ${language}
 
-Requirements:
+LANGUAGE
+- English: simple, conversational English.
+- Hindi: natural everyday Hindi in Devanagari, keeping common English words
+  that Indian viewers use (video, recipe, tips, phone).
 
-1. TITLE
-- Highly clickable
-- Professional
-- Curiosity driven
-- Maximum 80 characters
+TITLE
+- Think of 5 different titles, then return only the strongest one.
+- 40 to 65 characters, with the main search words near the start.
+- Choose the style that suits the topic: a clear how-to, a specific result,
+  an honest curiosity hook, a mistake to avoid, or a first-person experience.
+- Specific and natural. At most one word in CAPITALS. No emojis.
+- Avoid stale phrases such as "Ultimate Guide", "Unlock", "Master", "Secrets Revealed",
+  "Game Changer" and "You Won't Believe".
 
-2. DESCRIPTION
-- 250-350 words
-- SEO optimized
-- Natural emojis
-- Well formatted
-- End with:
-👍 Like
-💬 Comment
-🔔 Subscribe
+DESCRIPTION
+- 120 to 200 words.
+- First 2 lines: a direct hook that uses the main search words and says what the viewer gets.
+- Then a short paragraph, followed by 3 to 5 bullet points on what the video covers.
+- End with one question that invites comments, then a short subscribe line.
+- Plain text only (no markdown), short lines, at most 3 emojis.
+- Avoid phrases such as "In this video, we will delve", "Dive into" and "Look no further".
 
-3. TAGS
-Generate exactly 15 hashtags separated by spaces.
+HONESTY
+- You only know the topic. Never invent numbers, results, prices, personal stories,
+  timestamps, links, sponsors or giveaways.
+- The title must not promise more than the topic supports.
 
-Example:
-#minecraft #gaming #tips #survival
+TAGS
+- Exactly 15 relevant hashtags separated by spaces, from specific to broad.
 
-4. THUMBNAIL_PROMPT
-Generate a highly detailed prompt for an AI image.
-
-Requirements:
-- Bright vibrant colors
-- Modern YouTube thumbnail
-- Cinematic lighting
-- One main subject
-- High contrast
-- Realistic
-- Eye-catching
-- Leave space for bold text
+Return ONLY a JSON object in this exact shape, with line breaks written as \\n:
+{"title": "", "description": "", "tags": ""}
 `;
-
   const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
     method: "POST",
     headers: {
