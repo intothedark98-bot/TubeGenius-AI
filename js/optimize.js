@@ -74,17 +74,25 @@ form.addEventListener("submit", async (e) => {
     const language = document.getElementById("language").value;
 
     try {
+                const { data: { session } } = await supabaseClient.auth.getSession();
+
         const response = await fetch("/api/generate", {
             method: "POST",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${session?.access_token}`
             },
             body: JSON.stringify({ topic, category, audience, language })
         });
 
         const data = await response.json();
 
-        loadingBox.style.display = "none";
+                loadingBox.style.display = "none";
+
+        if (data.code === "free_limit") {
+            showUpgradePopup();
+            return;
+        }
 
         if (!response.ok || data.error) {
             alert(data.error?.message || data.error || "Generation failed. Please try again.");
